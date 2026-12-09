@@ -1,0 +1,28 @@
+---
+title: "Data Engineering Weekly #297"
+date: "2026-12-09"
+category: "data_engineering"
+source: "https://www.dataengineeringweekly.com/p/data-engineering-weekly-297"
+image: "https://substackcdn.com/image/fetch/$s_!AdQk!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F6f51c1bf-abc9-4cd3-ad69-22cc8e3f1ef2_1080x1080.png"
+disclaimer: "None"
+---
+
+## Rethinking Data Engineering Interviews and Streamlining Lakehouse Operations
+
+The world of data engineering is evolving rapidly, and with it, the tools and techniques we use to build, manage, and even interview for these roles. This week, we're diving into how a popular coding platform is adapting interview practices and exploring innovative approaches to optimize data lakehouse performance and large-scale data processing.
+
+### LeetCode.ai Embraces Code Reviews for a New Era of Interviews
+
+The traditional focus on pure code generation in technical interviews is shifting. In a move that reflects current industry practices, LeetCode.ai is rolling out a new "code review" feature. This innovative approach aims to better prepare data engineers for the reality of modern development by testing their ability to understand, debug, and improve existing codebases. This new feature is designed to simulate real-world scenarios where identifying and fixing issues is just as crucial as writing code from scratch.
+
+### Flock Soars with DuckDB: A 91% Cost Reduction in Lakehouse Migration
+
+Flock Cover has achieved a remarkable feat in optimizing their data lakehouse by migrating from AWS Glue to in-process DuckDB. This transition, powered by Open Iceberg storage, allowed them to shed the overhead of distributed Spark for more efficient single-node engines tailored to their workload. The result? Core builds saw a staggering 74% improvement, and daily compute spending plummeted by an impressive 91%. This migration underscores the growing trend of leveraging specialized, smaller engines for tasks where massive distributed systems are overkill.
+
+### Meesho's MeeUPP: Unifying Spark for Massive Scale and Cost Savings
+
+Managing Spark at scale is a perennial challenge for large organizations, and Meesho has tackled this head-on with their in-house control plane, MeeUPP. By decoupling pipelines from infrastructure, MeeUPP transforms raw Spark engines into self-tuning, multi-provider platforms. This unified control plane orchestrates 125,000 daily Spark runs across various providers, intelligently leveraging warm cluster pools. Through automatic sizing adjustments and efficient cluster reuse, Meesho has slashed cluster requirements by 90% and cut compute costs by 40%, demonstrating the power of intelligent orchestration.
+
+### What To Watch
+
+Keep an eye on how platforms like LeetCode.ai continue to adapt their interview formats to better mirror on-the-job skills. On the operational front, expect further exploration and adoption of technologies like DuckDB for specific workloads and the continued development of sophisticated control planes to manage complex distributed systems like Spark more efficiently and cost-effectively.
