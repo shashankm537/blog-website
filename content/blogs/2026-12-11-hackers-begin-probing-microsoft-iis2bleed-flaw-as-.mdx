@@ -1,0 +1,24 @@
+---
+title: "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers"
+date: "2026-12-11"
+category: "cybersecurity"
+source: "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html"
+image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0Cj8SE-sjfhYYrAFk7M_C2UdvXFNRAUzcHcDTB0fSjUdUiMFQqTO0Itz1ZniRESQV2xq50m-dBawmTR263eNmLyNO6XNL7nsRsofYxBHLgrTXlSMNAjUdNNZ88VgM90J1WdtamWql9JcUA6N_O9QEH_bMDOyfDL6ctlAzsswWGr2jRs9gkkhF8X9OPsDs/s1600/iis2bleed-hack.jpg"
+disclaimer: "None"
+---
+
+## Hackers Already Testing Newly Patched Microsoft Flaw: IIS2Bleed
+
+The digital world is buzzing as cybercriminals have wasted no time in probing a recently patched vulnerability in Microsoft's IIS web server, dubbed IIS2Bleed. Threat intelligence firms have detected exploitation attempts targeting this flaw, which, if successful, could expose sensitive server information and potentially allow for remote code execution.
+
+### What is IIS2Bleed and Why is it Dangerous?
+
+IIS2Bleed, officially cataloged as CVE-2026-145705, is a critical flaw within the Windows HTTP.sys driver. This vulnerability allows attackers to read out specific portions of server memory. The real danger lies in its ability to reveal the contents of a `web.config` file, particularly the `machineKey`. This key is crucial for ASP.NET applications and, if compromised, can be used by attackers to impersonate users or even execute arbitrary commands on the affected server. Microsoft addressed this issue in their December 2026 Patch Tuesday updates, but it appears some threat actors are already attempting to exploit unpatched systems.
+
+### Early Signs of Exploitation and Global Reach
+
+Security researchers have already identified significant activity surrounding IIS2Bleed. Reports indicate dozens of attempted probes originating from various countries including China, Germany, Finland, India, South Korea, Switzerland, and the United States. While confirmed successful exploitation hasn't been announced, the consistent nature of these requests suggests active scanning for systems vulnerable to this out-of-bounds read. Experts emphasize that while the flaw can expose cryptographic secrets, its effectiveness is contingent on specific IIS configurations, such as the enablement of HTTP/2 or HTTP/3 and the presence of an explicit `machineKey` within the `web.config` file.
+
+### What To Watch
+
+Organizations should immediately verify that their Microsoft systems have received the December security updates. The ongoing probing attempts highlight the persistent threat of zero-day exploits being weaponized shortly after patches are released. Further analysis of attacker techniques and the scope of any successful breaches will be crucial in understanding the immediate impact of IIS2Bleed.
