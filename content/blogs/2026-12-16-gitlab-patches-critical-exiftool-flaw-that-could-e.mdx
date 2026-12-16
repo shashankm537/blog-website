@@ -1,0 +1,24 @@
+---
+title: "GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images"
+date: "2026-12-16"
+category: "cybersecurity"
+source: "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html"
+image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzeOmIGockMYA-ASHPzAp7CBaXuoNO6TAFkHaEL3s3mM99G-iSvdk_pcApOTpdmVo9177_kQRuXSGVJl6uIh9yG7Ni950KM9sMkVoOloxy0s-ECSx6F00baIi-GijQCt8Jrobl4i0OGb5nk4xdeUa1ZIkcwZFfbUgmPkPtrCcucN4ACpqXuwjAbmqDIh4E/s1600/gitlab-exiftool.jpg"
+disclaimer: "None"
+---
+
+## Critical Flaw in GitLab Could Let Hackers Run Code Through Images
+
+A serious security vulnerability discovered in GitLab could allow attackers to execute malicious code by simply uploading a specially crafted image file. The flaw, affecting a widely used image metadata tool, has prompted GitLab to release urgent security updates for its Community and Enterprise editions.
+
+### The Threat Hidden in Image Metadata
+
+The vulnerability, identified as CVE-2026-151084, lies within the Image::ExifTool library, a component used to extract and manipulate metadata from image files. When processing certain image formats, specifically crafted JPEG or TIFF images containing malicious Perl code disguised within their metadata, the tool could be tricked into executing that code. This means an attacker could potentially gain unauthorized control over a GitLab server simply by uploading an infected image, bypassing traditional security measures.
+
+### Urgent Action Required: Patching the Vulnerability
+
+GitLab has moved swiftly to address this critical issue, integrating a fix by updating the ExifTool library within its platform. This vulnerability impacts specific versions of GitLab Community Edition (CE) and Enterprise Edition (EE), including installations from version 18.7.0 up to newer releases in the 19.6 branch. GitLab.com itself has already been secured, but users running self-managed instances are strongly advised to update their GitLab software immediately to the latest available versions, ensuring their systems utilize ExifTool 13.68 or a later, patched version. For those using official GitLab Linux packages or container images, the update is already included.
+
+### What to Watch
+
+The focus now shifts to widespread adoption of the security patches by self-managed GitLab users. GitLab has also provided a threat detection mechanism for affected customers, enabling monitoring of server logs for suspicious ExifTool activity related to image metadata processing. Staying vigilant and ensuring all GitLab installations are updated will be key to mitigating this risk.
