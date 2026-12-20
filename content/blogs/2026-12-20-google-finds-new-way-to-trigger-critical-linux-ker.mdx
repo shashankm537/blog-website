@@ -1,0 +1,28 @@
+---
+title: "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP"
+date: "2026-12-20"
+category: "cybersecurity"
+source: "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
+image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1-f8jWAlpgO2yNXevoT48AZpPpg7bi8Ti4mrMpa2JB_amf2oHKqPnXxrIqvlLFe_5DtLWhTMKGJ5BGCsPyjvFcpax21IpFf5Yk4l3sA3ahcu7uo1AGapPjoVDmg2fpi1bg-_sfui7xqVsyje2rGLZv3MW0JdaXWqbVTUXbY116b_J0uJGfjr8wfd4F6c/s1600/linux-tcp%20%281%29.png"
+disclaimer: "None"
+---
+
+## Linux Kernel's Critical Flaw Found Exploitable Through Simpler Path
+
+A significant security vulnerability within the Linux kernel, previously thought to require a complex network setup, has been demonstrated to be exploitable through a single, standard TCP connection. This discovery, detailed by a Google Project Zero researcher, broadens the potential attack surface for this critical flaw, raising concerns for a vast number of unpatched systems.
+
+### The Evolution of the Exploit
+
+For months, the security community has been focused on Multipath TCP (MPTCP) as the primary avenue for exploiting this critical Linux kernel bug. MPTCP is a feature allowing a single connection to utilize multiple network paths simultaneously. Initial demonstrations, like one by Anthropic's AI, showed how a specially crafted exploit leveraging MPTCP could grant root-level access to a server without any user interaction. This suggested that disabling MPTCP might serve as a sufficient defense.
+
+### A Wider Threat Revealed
+
+However, Google Project Zero researcher Jann Horn's latest findings challenge this assumption. In lab tests, Horn successfully triggered the vulnerability using only a standard IPv4 TCP connection, eliminating the need for MPTCP. This means that even servers configured without MPTCP enabled are not inherently safe. The underlying issue is a race condition within the kernel's TCP connection setup process, where a timing error can lead to a "use-after-free" vulnerability. This bug has existed in the kernel since version 4.4, meaning systems that have been unpatched for years could be susceptible.
+
+### The Underlying Vulnerability and its Scope
+
+The flaw, officially designated CVE-2026-98432, resides in how the kernel handles incoming IP options during the establishment of new IPv4 TCP connections. Essentially, the kernel assigns these options to a new socket without making a separate copy. If a retransmission occurs at precisely the wrong moment, one processor core might attempt to read those options after another core has already released the memory holding them. This critical oversight, rated a 9.8 out of 10 on the CVSS severity scale, has been a quiet threat in the Linux kernel for a considerable time. While Horn's specific test involved a modified kernel to widen the timing window and isn't claimed to be practical for immediate real-world attacks, it definitively proves the core vulnerability is not dependent on the more intricate MPTCP feature. This aligns with warnings issued by other security entities, including the Go programming language's security team and Red Hat, who have also highlighted that MPTCP is not a prerequisite for exploitation.
+
+### What To Watch
+
+Expect continued efforts from security researchers to refine and potentially automate exploitation techniques for this bug, even without MPTCP. System administrators and users should prioritize applying the kernel fix, which has been available since October, to mitigate this risk. Further analysis of the practical implications and broader impact on various Linux distributions is also anticipated.
