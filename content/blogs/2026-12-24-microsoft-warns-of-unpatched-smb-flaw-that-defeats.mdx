@@ -1,0 +1,24 @@
+---
+title: "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server"
+date: "2026-12-24"
+category: "cybersecurity"
+source: "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
+image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjixtVS-S8PMc0nVQ04Htqshse1AlakB-hd0dax2NEHLVX5CsB-_l0Be57NO_PdTdC12VvJym4NyjjNBAkoJjUHI-2nmewYOOVKDwi7s2RLDRQeeTgeonzbR3HEZKEXHM2Xu6yQgxRGh7J_OtR2GdCG8GCIud-3nnX1zas4sYtiCeuqwCDnUwZ4er4obSk/s1600/windows-smb.jpg"
+disclaimer: "None"
+---
+
+## Critical Flaw in Windows File Sharing Puts Data at Risk
+
+Microsoft has issued a stark warning about a significant security vulnerability affecting modern Windows 11 and Windows Server systems. This flaw targets the very mechanism designed to protect file-sharing traffic, potentially allowing attackers to tamper with, steal, or delete sensitive data without needing any credentials.
+
+### The Threat to SMB Signing
+
+At the heart of this issue lies a weakness in SMB signing, a security feature that normally authenticates that file-sharing data hasn't been altered en route. The newly identified vulnerability, specifically targeting the AES-GMAC algorithm, means that if an attacker can intercept a session using this encryption, they can then forge legitimate-looking traffic. This allows them to effectively act as a trusted user, gaining access to read, modify, or delete any files that the compromised user can access, all while bypassing the need for an actual account on the server.
+
+### Navigating the Workarounds and Their Challenges
+
+While Microsoft is actively developing a permanent fix, they've outlined temporary measures for administrators to implement. However, these solutions come with their own set of complications, particularly for systems utilizing SMB over RDMA, a high-performance networking technology. For these specific configurations, the only recommended workaround is to enforce SMB encryption. This is due to a separate, older bug that can cause Windows systems to crash if any signing algorithm other than AES-GMAC is used with RDMA. Disabling SMB Multichannel, another potential mitigation, is also not feasible for these systems, as it's essential for SMB Direct to function. The vulnerability, identified as CVE-2026-126983, has been publicly disclosed but, thankfully, no active exploitation has been reported as of yet.
+
+### What To Watch
+
+Microsoft's development of a security update is the primary focus. Administrators should closely monitor for its release and be prepared to implement it promptly. In the meantime, understanding the limitations and complexities of the temporary workarounds, especially for RDMA-enabled systems, will be crucial for maintaining network security.
