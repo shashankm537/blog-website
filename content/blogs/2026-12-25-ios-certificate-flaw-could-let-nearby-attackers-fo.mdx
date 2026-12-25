@@ -1,0 +1,28 @@
+---
+title: "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap"
+date: "2026-12-25"
+category: "cybersecurity"
+source: "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
+image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipJvg9ggeYUo1SSVDPKswXUZ1WUXkFghf4rViix2nxDVCGORDjIODzJeDMGQEXSrekAgRXq683Ty0iEfpZ1kC4gYpmFwu4zW8cLoD_5h7ZYx2MSjaCXRnAu3QU7NEZ1PeVFWinpe6DiBMA8jC7_93Iyzjk8vLns0kVOvjP-G4Erx-wabVujz7AWXKX72g/s1600/iphone-drop.jpg"
+disclaimer: "None"
+---
+
+## AirDrop Security Scare: Attackers Could Force PDFs onto Your iPhone
+
+A recently discovered vulnerability in Apple's iOS allowed attackers within close proximity to trick iPhones into accepting and opening files, even from unknown senders. This sophisticated exploit bypassed AirDrop's usual security measures, potentially exposing users to malicious documents without any interaction. Fortunately, Apple has moved swiftly to patch this critical issue.
+
+### The Sneaky Exploitation of AirDrop
+
+Security researchers have revealed a concerning flaw in how AirDrop handles file transfers. An attacker, by being physically near a target iPhone, could masquerately as the device's owner. This impersonation was achieved by exploiting a certificate issue within AirDrop's communication protocol. The exploit cleverly bypassed the standard prompt that asks users to accept or decline incoming files, meaning a file could be pushed and automatically opened on the victim's phone, even if their AirDrop settings were restricted to only receive from contacts.
+
+The breach hinged on manipulating the identity verification process. While normally a secure handshake confirms the sender's identity, this bug allowed a specially crafted, invalid certificate to be presented, which was then silently ignored by the system. This allowed the attacker's legitimate Apple account records to be accepted as genuine, effectively tricking the iPhone into believing the incoming file was from a trusted source or even the device owner themselves. This bypass was particularly concerning as it circumvented the user's explicit consent for file reception.
+
+### How the Attack Worked and What Was Needed
+
+To pull off this exploit, an attacker didn't need the victim's private keys, a significant relief for security. Instead, they needed physical proximity to the target iPhone and access to two specific pieces of information tied to the owner's Apple account: the account certificate and a signed validation record. These crucial pieces of data were surprisingly accessible. For instance, a saved contact could potentially gather these records during AirDrop's initial discovery phase without the victim ever knowing. Likewise, any device signed into the same Apple account could also provide the necessary components for the attack.
+
+The vulnerability was traced back to a specific implementation of the BoringSSL, an open-source security library used by Apple. The issue arose because Apple's version of the library would silently discard a malformed certificate, treating the subsequent one as the legitimate identifier. This meant that a flawed certificate followed by the correct ownership details would pass the security checks, enabling the unauthorized file push. The fix implemented by Apple in the latest iOS update ensures that any certificate parsing errors are now treated as fatal, preventing this particular chain of events.
+
+### What To Watch
+
+With the vulnerability patched in iOS 27.3.1, the immediate threat has been neutralized. However, this incident highlights the ongoing cat-and-mouse game in cybersecurity. Users should always ensure their devices are updated to the latest software versions to benefit from these crucial security patches. It also serves as a reminder for Apple to continuously scrutinize their implementations of open-source libraries for potential unique vulnerabilities.
