@@ -1,0 +1,24 @@
+---
+title: "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups"
+date: "2026-12-28"
+category: "cybersecurity"
+source: "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html"
+image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgRu1zZP86zhlG2dHeXK22_wWPaHSYJodepm9rMUsV3hpvjcg7yHKThV1zPjuAF2Z6oIavxrQLJpAgGnG_Xv9UDVVdt8Y8LIC55XHKrSi2i9l512JCcTcC4waFiU6H7P8kzcLkxrYGqBInq0PoaSkfVWv57S-MzyF4BXgufqwM1pAIhulBUhefJyb_hYnkp/s1600/1000133272.jpg"
+disclaimer: "None"
+---
+
+# Critical Cacti Flaw Unlocks Admin Access Without a Password
+
+A severe security vulnerability has been discovered in the widely used Cacti network monitoring tool, allowing attackers to create administrator accounts with no prior authentication. This critical flaw, rated a near-perfect 9.8 out of 10, could leave numerous organizations exposed to unauthorized access and control of their network infrastructure.
+
+## The Bypass: How Attackers Gain Entry
+
+The vulnerability, detailed in a recent advisory, specifically targets certain configurations of Cacti versions 1.2.0 through 1.2.31. The exploit hinges on a specific setup where the Nginx web server passes requests to PHP-FPM without first verifying the existence of the requested file. This oversight allows an attacker to trick Cacti into executing sensitive administrative pages, such as the user administration interface, by cleverly manipulating the URL. For example, by appending seemingly innocuous file names, the tool bypasses its own login and security checks, effectively granting the attacker administrator privileges.
+
+## Limited Scope, Potentially Widespread Impact
+
+While the flaw requires a specific, though not uncommon, Nginx and PHP-FPM configuration, the researcher behind the discovery successfully demonstrated the bypass on several common Linux distributions. The exploit allows for the creation of a permanent administrator account, meaning even if the initial exploit is discovered, the compromised account remains active. Fortunately, the vulnerability does not appear to grant immediate command execution capabilities, and researchers have identified specific Nginx and PHP configurations that effectively block this attack vector.
+
+### What To Watch
+
+The Cacti project has not yet released a fixed version for the affected software, leaving users in a precarious position. Organizations utilizing Cacti, especially those with the identified Nginx and PHP-FPM configuration, should immediately investigate their setup and consider implementing the known mitigation strategies. Updates on a patch release and any further details on the extent of exploitation will be crucial for network administrators to monitor.
