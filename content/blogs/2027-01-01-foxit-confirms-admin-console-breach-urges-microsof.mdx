@@ -1,0 +1,24 @@
+---
+title: "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets"
+date: "2027-01-01"
+category: "cybersecurity"
+source: "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuabpgWW_P8VyF_uVYeygyI5lNKB6wkjg_yOjtwMrpdc6TZ6ehnpPXfgOPgkR7RwYwOROtN96BbIF-UhxklIsOmjbRr5tBTpoByHb2_d5yvOCF7fyKUSUth9BgaH1Gz0bow2pF2TEQu0cp1mo8fxAT_2AJyLy0QWqmZWSW1_Tp9bHp6OXnU775w00e_xBI/s1600/1000136494.png"
+disclaimer: "None"
+---
+
+# Foxit Breach Exposes Customer Data, Microsoft Entra Users Urged to Act
+
+Security researchers are sounding the alarm after Foxit, a prominent provider of PDF software and solutions, confirmed a significant cybersecurity incident. Attackers managed to breach the Foxit Admin Console, leveraging a critical vulnerability to access sensitive customer integration settings and credentials. This breach has led to widespread reports of unauthorized sign-in attempts targeting Foxit PDF single sign-on (SSO) applications.
+
+## Exploiting a Vulnerability for Access
+
+The attackers reportedly exploited a "cross-tenant authorization vulnerability" within the Foxit Admin Console. This sophisticated attack allowed them to gain access to specific customer integration configurations and crucial credentials. While Foxit is actively working to contain the incident and investigate its full scope, the immediate concern is the potential exposure of user data and system access. The company has released an emergency hotfix for the Admin Console, but this fix alone does not automatically revoke compromised credentials.
+
+## Urgent Steps for Microsoft Entra Users
+
+Foxit is strongly advising its customers who utilize Microsoft Entra ID (formerly Azure Active Directory) for single sign-on and directory synchronization with Foxit applications to take immediate action. This includes meticulously checking for any suspicious sign-ins originating from a specific IP address: "149.88.98[.]71". Furthermore, users must revoke any existing client secrets associated with their Foxit SSO or directory sync application registrations, particularly those that are no longer in active use. The company also recommends pausing directory synchronization and refraining from adding new secrets until further guidance is provided, while thoroughly reviewing the application's permissions and historical activity.
+
+## What to Watch
+
+The fallout from this breach is still unfolding. Security professionals will be closely monitoring Foxit's ongoing investigation for a comprehensive understanding of the exact data compromised and the full extent of the attackers' actions. For Microsoft Entra users, the immediate priority remains securing their environments by following Foxit's guidance. We can expect further advisories and potentially updated security recommendations from both Foxit and Microsoft as more information becomes available.
